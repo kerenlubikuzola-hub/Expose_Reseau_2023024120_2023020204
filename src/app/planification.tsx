@@ -2,7 +2,7 @@ import { Stack } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 import { Alert, Button, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-
+import { programmerRappel, testerRappel } from '../../database/rappels';
 type Equipement = { id: number; nom: string };
 type Maintenance = {
   id: number;
@@ -56,6 +56,8 @@ export default function Planification() {
       Alert.alert('Erreur', 'Date invalide. Format : AAAA-MM-JJ (ex: 2026-12-20)');
       return;
     }
+        const nomEquipement = equipements.find((e) => e.id === equipementId)?.nom ?? '';
+    await programmerRappel(nomEquipement, type, date.trim());
     if (editId === null) {
       await db.runAsync(
         'INSERT INTO maintenance_planifiee (equipement_id, date, type, commentaire) VALUES (?, ?, ?, ?)',
@@ -140,6 +142,7 @@ export default function Planification() {
             <TextInput style={styles.champ} placeholder="Commentaire" value={commentaire} onChangeText={setCommentaire} />
             <Button title={editId === null ? 'Planifier' : 'Enregistrer les modifications'} onPress={enregistrer} />
             {editId !== null && <Button title="Annuler" color="gray" onPress={vider} />}
+                        <Button title="Tester une notification (5 s)" color="gray" onPress={testerRappel} />
             <Text style={styles.titre}>Calendrier des maintenances</Text>
           </View>
         }

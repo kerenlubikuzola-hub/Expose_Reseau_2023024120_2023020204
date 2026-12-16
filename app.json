@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Expose_Reseau_2023024120_2023020204",
-    "slug": "Expose_Reseau_2023024120_2023020204",
+    "name": "Maintenance Parc IT",
+    "slug": "expose-reseau-2023024120-2023020204",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -11,6 +11,13 @@
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.etudiant.maintenanceparc",
+      "permissions": ["android.permission.POST_NOTIFICATIONS"],
+      "config": {
+        "googleMaps": {
+          "apiKey": "TA_CLE_GOOGLE_MAPS"
+        }
+      },
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -33,7 +40,32 @@
           "imageWidth": 76
         }
       ],
-      "expo-sqlite"
+      "expo-sqlite",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "L'application utilise le micro pour les notes vocales."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "L'application utilise la caméra pour photographier les équipements."
+        }
+      ],
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "L'application lit vos contacts pour choisir un technicien."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "L'application utilise votre position pour localiser les équipements."
+        }
+      ],
+      "expo-notifications"
     ],
     "experiments": {
       "typedRoutes": true,
