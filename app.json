@@ -76,7 +76,18 @@
           "locationWhenInUsePermission": "L'application utilise votre position pour localiser les équipements."
         }
       ],
-      "expo-notifications"
+      "expo-notifications",      
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": false,
+            "enableShrinkResourcesInReleaseBuilds": false
+          }
+        }
+      ]
+    ],
+      "expo-build-properties"
     ],
     "experiments": {
       "typedRoutes": true,
