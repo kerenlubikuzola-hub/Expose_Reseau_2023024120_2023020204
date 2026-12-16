@@ -76,7 +76,7 @@
           "locationWhenInUsePermission": "L'application utilise votre position pour localiser les équipements."
         }
       ],
-      "expo-notifications",      
+      "expo-notifications",
       [
         "expo-build-properties",
         {
@@ -86,8 +86,6 @@
           }
         }
       ]
-    ],
-      "expo-build-properties"
     ],
     "experiments": {
       "typedRoutes": true,
